@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: uat
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Service
+      name: demo-app
+    patch: |-
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30082
+configMapGenerator:
+  - name: demo-app-config
+    behavior: create
+    literals:
+      - APP_ENV=uat
+      - GREETING=hello from UAT
+      - LOG_LEVEL=info
+generatorOptions:
+  disableNameSuffixHash: true
+images:
+  - name: REGISTRY/demo-app
+    newName: docker.io/YOUR_DOCKERHUB_USER/demo-app
+    newTag: bootstrap

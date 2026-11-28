@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sit
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Service
+      name: demo-app
+    patch: |-
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30081
+configMapGenerator:
+  - name: demo-app-config
+    behavior: create
+    literals:
+      - APP_ENV=sit
+      - GREETING=hello from SIT
+      - LOG_LEVEL=debug
+generatorOptions:
+  disableNameSuffixHash: true
+# The CI pipeline rewrites ONLY this block (newTag) to promote a build.
+images:
+  - name: REGISTRY/demo-app
+    newName: docker.io/YOUR_DOCKERHUB_USER/demo-app
+    newTag: bootstrap

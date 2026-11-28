@@ -1,0 +1,87 @@
+# One ArgoCD Application per environment, each pointing at its overlay.
+# Apply once:  kubectl apply -n argocd -f argocd/applications.yaml
+#
+# SIT:      auto-sync (every Jenkins commit deploys immediately)
+# UAT:      auto-sync, but the overlay only changes after QA approval in Jenkins
+# PRE-PROD: auto-sync, but the overlay only changes after Release Manager approval
+# The approval gate lives in the pipeline (who may commit the tag), not in ArgoCD.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app-sit
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_GH_USER/devops-cicd-gitops.git
+    targetRevision: main
+    path: overlays/sit
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sit
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true      # reverts manual drift in the cluster
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 2
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 1m
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app-uat
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_GH_USER/devops-cicd-gitops.git
+    targetRevision: main
+    path: overlays/uat
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: uat
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 2
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 1m
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app-preprod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_GH_USER/devops-cicd-gitops.git
+    targetRevision: main
+    path: overlays/preprod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: preprod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 2
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 1m
