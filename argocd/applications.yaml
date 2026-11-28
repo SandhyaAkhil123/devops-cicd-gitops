@@ -13,7 +13,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_GH_USER/devops-cicd-gitops.git
+    repoURL: https://github.com/SandhyaAkhil123/devops-cicd-gitops.git
     targetRevision: main
     path: overlays/sit
   destination:
@@ -40,7 +40,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_GH_USER/devops-cicd-gitops.git
+    repoURL: https://github.com/SandhyaAkhil123/devops-cicd-gitops.git
     targetRevision: main
     path: overlays/uat
   destination:
@@ -67,7 +67,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_GH_USER/devops-cicd-gitops.git
+    repoURL: https://github.com/SandhyaAkhil123/devops-cicd-gitops.git
     targetRevision: main
     path: overlays/preprod
   destination:

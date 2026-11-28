@@ -23,5 +23,5 @@ generatorOptions:
 # The CI pipeline rewrites ONLY this block (newTag) to promote a build.
 images:
   - name: REGISTRY/demo-app
-    newName: docker.io/YOUR_DOCKERHUB_USER/demo-app
+    newName: docker.io/SandhyaAkhil123/demo-app
     newTag: bootstrap
