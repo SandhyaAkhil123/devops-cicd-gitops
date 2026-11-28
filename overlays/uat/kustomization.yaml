@@ -22,5 +22,5 @@ generatorOptions:
   disableNameSuffixHash: true
 images:
   - name: REGISTRY/demo-app
-    newName: docker.io/SandhyaAkhil123/demo-app
+    newName: docker.io/sandhyaakhil123/demo-app
     newTag: bootstrap
