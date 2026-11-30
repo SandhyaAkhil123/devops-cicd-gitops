@@ -24,4 +24,4 @@ generatorOptions:
 images:
   - name: REGISTRY/demo-app
     newName: docker.io/sandhyaakhil123/demo-app
-    newTag: 11-09dfa70c
+    newTag: bootstrap
