@@ -24,4 +24,4 @@ generatorOptions:
 images:
   - name: REGISTRY/demo-app
     newName: docker.io/sandhyaakhil123/demo-app
-    newTag: 13-fd5277b0
+    newTag: 14-fd5277b0
